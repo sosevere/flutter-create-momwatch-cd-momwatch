@@ -201,6 +201,44 @@ class DashboardScreen extends StatelessWidget {
   }
 }
 
-// (I’ll send the rest in the next message – DetailScreen, Trends, AddReading, etc. – so it doesn’t get cut off)
+// ====================== VITAL DETAIL SCREEN ======================
+class DetailScreen extends StatelessWidget {
+  final Map<String, dynamic> vital;
+  const DetailScreen({super.key, required this.vital});
 
-Reply **"next"** and I’ll send the remaining 60% of the code (all other screens) instantly so you can paste everything and run the full app in under 2 minutes
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(vital['title'])),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Text(vital['value'], style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold)),
+            Text(vital['unit'], style: const TextStyle(fontSize: 24)),
+            const SizedBox(height: 40),
+            const Text('Last 7 Days', style: TextStyle(fontSize: 20)),
+            const SizedBox(height: 20),
+            SizedBox(
+              height: 200,
+              child: LineChart(
+                LineChartData(
+                  gridData: const FlGridData(show: false),
+                  borderData: FlBorderData(show: false),
+                  titlesData: const FlTitlesData(show: false),
+                  lineBarsData: [
+                    LineChartBarData(
+                      spots: [
+                        const FlSpot(0, 3), FlSpot(1, vital['title'] == 'Heart Rate' ? 4.2 : 3.8),
+                        const FlSpot(2, 4), const FlSpot(3, 3.5), const FlSpot(4, 4.5),
+                        const FlSpot(5, 3.9), const FlSpot(6, 4.1),
+                      ],
+                      isCurved: true,
+                      color: Colors.blue,
+                      dotData: const FlDotData(show: false),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const Spacer
